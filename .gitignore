@@ -1,0 +1,128 @@
+# ================================
+# CREDENTIALS AND SECRETS - CRITICAL
+# ================================
+
+# Google Cloud Service Account Keys
+vibemuseum-key.json
+*-key.json
+service-account*.json
+*service-account*.json
+gcp-*.json
+google-credentials*.json
+
+# Environment Variables & API Keys
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+.env.test
+*.env
+
+# Generic Secrets
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+config.secret.*
+
+# API Key Files
+.api-keys
+api-keys.txt
+openai-key.txt
+gemini-key.txt
+
+# Secret Directories
+secrets/
+credentials/
+
+# Google Cloud
+gcloud/
+.gcp/
+.google/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv
+venv/
+ENV/
+env/
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Uploaded files and zips (keep these local only)
+*.zip
+!test.zip
+!real-time-hand-detector.zip
+!the-museum-of-vibe-coding.zip
+
+# Build artifacts
+*.pyc
+*.pyo
+
+

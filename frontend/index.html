@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Museum of Vibe Coding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"IBM Plex Sans"', 'sans-serif'],
+              serif: ['"IBM Plex Sans"', 'sans-serif'], // Override existing serif classes to use IBM Plex Sans
+            },
+            colors: {
+              vibe: {
+                cream: '#FDE9C9', /* Retro Cream */
+                900: '#2E1065', /* Deep Purple */
+                800: '#4C1D95', /* Lighter Purple */
+                500: '#F97316', /* Bold Orange */
+                400: '#FB923C', /* Light Orange */
+                accent: '#EC4899', /* Hot Pink */
+                gold: '#FACC15', /* Yellow */
+                green: '#15803D', /* Bold Green (Darker for contrast on stickers) */
+                blue: '#1D4ED8', /* Bold Blue */
+                100: '#F3E8FF', /* Lightest Purple */
+              }
+            },
+            boxShadow: {
+              'retro': '3px 3px 0px 0px #2E1065',
+              'retro-hover': '5px 5px 0px 0px #2E1065',
+              'retro-xl': '8px 8px 0px 0px #2E1065',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'bounce-slow': 'bounce 3s infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #FDE9C9;
+        color: #2E1065;
+        font-family: 'IBM Plex Sans', sans-serif;
+      }
+      h1, h2, h3, h4, .font-serif {
+        font-family: 'IBM Plex Sans', sans-serif;
+        letter-spacing: -0.01em;
+      }
+      /* Custom scrollbar for vibe */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #FDE9C9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #F97316;
+        border-radius: 6px;
+        border: 3px solid #2E1065;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #EC4899;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.553.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
