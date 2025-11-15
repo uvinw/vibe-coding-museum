@@ -1,4 +1,12 @@
 
+export interface ProjectOverview {
+  problem: string;
+  solution: string;
+  features: string;
+  outcome: string;
+  corePrompt: string;
+}
+
 export interface RepoMeta {
   id: string;
   name: string;
@@ -10,6 +18,7 @@ export interface RepoMeta {
   tags: string[];
   techStack: string[];
   apisUsed: string[];
+  projectOverview?: ProjectOverview; // AI-generated project overview
 }
 
 export interface RepoScreenshots {
@@ -56,6 +65,7 @@ export interface StructuredDescription {
   solution: string;
   features: string;
   outcome: string;
+  corePrompt?: string; // Made optional for backward compatibility
 }
 
 export interface RepoDetails extends RepoMeta {

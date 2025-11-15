@@ -1,5 +1,5 @@
 
-import { RepoMeta, UploadPayload, RepoDetails, Comment, CodeSnippet, Reaction, StructuredDescription } from '../types';
+import { RepoMeta, UploadPayload, RepoDetails, Comment, CodeSnippet, Reaction, StructuredDescription, ProjectOverview } from '../types';
 
 // Base URL for the API - using proxy to avoid CORS issues in local dev
 const API_BASE = '/api';
@@ -391,9 +391,21 @@ export const getRepoDetails = async (repoId: string): Promise<RepoDetails> => {
       { emoji: '🧱', label: 'Solid', count: Math.floor(Math.random() * 15) + 2 },
   ];
 
-  // Select a structured description based on seed, or default
+  // Use real AI-generated project overview if available, otherwise fall back to mock data
   const descIndex = seed % mockDescriptions.length;
-  const structuredDescription = mockDescriptions[descIndex] || mockDescriptions[0];
+  const mockStructuredDescription = mockDescriptions[descIndex] || mockDescriptions[0];
+  
+  // If we have real AI-generated overview, use it; otherwise use mock
+  const structuredDescription: StructuredDescription = meta.projectOverview ? {
+    problem: meta.projectOverview.problem,
+    solution: meta.projectOverview.solution,
+    features: meta.projectOverview.features,
+    outcome: meta.projectOverview.outcome,
+    corePrompt: meta.projectOverview.corePrompt
+  } : mockStructuredDescription;
+
+  // Get the core prompt from either real data or mock
+  const corePrompt = meta.projectOverview?.corePrompt || mockPrompts[seed % mockPrompts.length];
 
   return {
     ...meta,
@@ -427,7 +439,7 @@ export const getRepoDetails = async (repoId: string): Promise<RepoDetails> => {
           replies: []
         }
     ],
-    prompts: [mockPrompts[seed % mockPrompts.length]],
+    prompts: [corePrompt],
     architecture: mockArchitectures[seed % mockArchitectures.length],
     codeSnippets: mockSnippets,
     reactions: mockReactions
