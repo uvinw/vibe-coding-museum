@@ -65,6 +65,16 @@ const MOCK_USERS: User[] = [
     avatarUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=MetaCoder',
     profession: 'AI Engineer',
     vibeCodingStartedAt: Date.now() - 1000 * 60 * 60 * 24 * 120 // 4 months ago
+  },
+  {
+    id: 'u7',
+    name: 'Emily Smith',
+    email: 'emily@vibe.code',
+    joinedAt: Date.now() - 1000 * 60 * 60 * 24 * 14, // 2 weeks ago
+    role: 'member',
+    avatarUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=EmilySmith',
+    profession: 'Vibe Creator',
+    vibeCodingStartedAt: Date.now() - 1000 * 60 * 60 * 24 * 14 // 2 weeks ago
   }
 ];
 

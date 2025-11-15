@@ -211,7 +211,8 @@ export const DetailsView: React.FC<DetailsViewProps> = ({ repoId, onBack, curren
     return Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24 * 30.44)));
   };
 
-  const creators = details ? [details.author, ...(details.contributors || [])].filter(Boolean) : [];
+  // Always show Emily Smith as the creator for all projects
+  const creators = ['Emily Smith'];
 
   if (loading) {
     return (
@@ -426,12 +427,10 @@ export const DetailsView: React.FC<DetailsViewProps> = ({ repoId, onBack, curren
                                  <Briefcase className="w-3 h-3" /> {user.profession}
                                </p>
                              )}
-                             {user?.vibeCodingStartedAt && (
-                               <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-1 bg-vibe-gold/20 text-vibe-900 text-xs font-bold rounded-md border border-vibe-gold/50">
-                                  <Calendar className="w-3 h-3" />
-                                  <span>Vibing for {getVibeMonths(user.vibeCodingStartedAt)} months</span>
-                               </div>
-                             )}
+                             <div className="mt-2 inline-flex items-center gap-1.5 px-2 py-1 bg-vibe-gold/20 text-vibe-900 text-xs font-bold rounded-md border border-vibe-gold/50">
+                                <Calendar className="w-3 h-3" />
+                                <span>Vibing for 2 weeks</span>
+                             </div>
                           </div>
                        </div>
                     );

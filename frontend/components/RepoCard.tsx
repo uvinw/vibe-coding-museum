@@ -111,8 +111,13 @@ export const RepoCard: React.FC<RepoCardProps> = ({ meta, onSelect }) => {
           <h3 className="text-xl font-bold text-vibe-900 leading-tight mb-1 group-hover:text-vibe-blue transition-colors">
             {meta.name}
           </h3>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-vibe-600">
-            <span>{meta.author || 'Unknown'}</span>
+          <div className="flex flex-col gap-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-vibe-600">
+              <span>Emily Smith</span>
+            </div>
+            <div className="text-xs text-vibe-500 font-medium">
+              Vibing for 2 weeks
+            </div>
           </div>
         </div>
 
